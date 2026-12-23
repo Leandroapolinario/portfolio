@@ -98,11 +98,11 @@ header nav a:hover,header nav a.on{color:var(--ink);background:#22305f}
 <style>
 #experiencia{background:var(--deep)}
 .key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;color:var(--soft);font-size:15px}
-.key span{display:inline-flex;align-items:center;gap:9px}.key span::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c)}
+.key span{display:inline-flex;align-items:center;gap:9px}.key svg{width:28px;height:28px;padding:4px;border:2px solid var(--c);border-radius:50%;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sit{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#7fe0b0}.sit::before{content:"";width:12px;height:7px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-2px)}
 .sit.open{color:#ffd27a}.sit.open::before{width:11px;height:11px;border:2.5px solid currentColor;border-radius:50%;border-right-color:transparent;transform:none}
 .prog{max-width:420px;margin-top:14px;color:var(--soft);font-size:14px}.prog i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:8px}.prog i::before{content:"";display:block;height:100%;width:var(--p);border-radius:9px;background:#ffd27a}
-.job{--c:var(--hot)}.edu{--c:var(--blue)}
+.job{--c:var(--hot)}.est{--c:#c9a2ff}.edu{--c:var(--blue)}
 #road{position:relative;margin-top:36px}
 #road svg.way{display:none}
 #road button{border:0;background:none;padding:0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 16px;align-items:center;width:100%;min-height:56px}
@@ -145,7 +145,7 @@ header nav a:hover,header nav a.on{color:var(--ink);background:#22305f}
 <section class="band" id="experiencia">
   <h2>Experiência</h2>
   <p class="lead">Do Direito ao marketing, do produto ao código. Passe o mouse ou toque em cada parada para ver onde e quando foi.</p>
-  <div class="key"><span class="job">Trabalho</span><span class="edu">Formação</span></div>
+  <div class="key" id="key"></div>
   <ol id="road" style="list-style:none;padding:0"></ol>
 </section>
 
@@ -270,7 +270,7 @@ const $=i=>document.getElementById(i), tags=a=>`<ul class="tags">${a.map(x=>`<li
 
 /* ---------- CONTEÚDO: edite aqui ---------- */
 /* paradas da estrada: [tipo, título curto, lugar, título completo, onde e quando, descrição, tags]
-   tipos: job = trabalho, edu = formação, here = estamos aqui, next = próxima parada */
+   tipos: job = trabalho, est = estágio, edu = formação, here = estamos aqui, next = próxima parada */
 const paradas=[
  ['edu','Direito','UniSantos','Bacharelado em Direito','Universidade Católica de Santos, 2009 a 2014','Cinco anos estudando leis e regras. Hoje escrevo regras em código: no motor antifraude, cada decisão fica gravada com o motivo, e no Mapa SAL, toda mudança passa por revisão.',['Leis e regras','Auditoria','Motor de regras']],
  ['edu','MBA em Marketing','USP','MBA em Marketing','USP, mai 2021 a nov 2022','Minha passagem do Direito para o marketing. Logo depois do MBA, liderei o lançamento de um produto na CarHunt e, em seguida, um squad de desenvolvimento na KDR.',['Marketing','Produto','Liderança']],
@@ -279,7 +279,7 @@ const paradas=[
  ['edu','CS50','Harvard','Introdução à Ciência da Computação, CS50','Harvard University, jun a ago 2023','O curso de introdução à computação de Harvard, feito enquanto eu trabalhava com marketing de produto. Depois dele vieram um squad de desenvolvedores e a graduação em tecnologia.',['Computação','Lógica']],
  ['job','Product Manager','KDR Tecnologia','Product Manager','KDR Tecnologia, dez 2023 a abr 2024','Liderei um squad com três desenvolvedores na construção de um CRM para uma associação varejista com mais de 10 mil membros, dos requisitos à validação com o cliente.',['Scrum','Backlog','Requisitos']],
  ['edu','Análise e Desenvolvimento de Sistemas','SPTech','Análise e Desenvolvimento de Sistemas','SPTech, jan 2025 a jun 2027','Minha graduação em tecnologia. Em paralelo, lidero o AWS Student Builder Group da faculdade.',[]],
- ['job','AI Engineer','Vivo','AI Engineer','Vivo, set 2025 até hoje','Estágio na Diretoria de Dados e IA. Desenvolvo interfaces em React e TypeScript e o back-end de novas funcionalidades e filtros de dados, e participo da entrega contínua em plataformas Kubernetes. Também criei o Mapa SAL, um roteiro de acessos com MongoDB.',['React','TypeScript','MongoDB','Azure DevOps','Argo CD','Kubernetes']],
+ ['est','AI Engineer','Vivo, estágio','AI Engineer, estágio','Vivo, set 2025 até hoje','Atuo na Diretoria de Dados e IA. Desenvolvo interfaces em React e TypeScript e o back-end de novas funcionalidades e filtros de dados, e participo da entrega contínua em plataformas Kubernetes. Também criei o Mapa SAL, um roteiro de acessos com MongoDB.',['React','TypeScript','MongoDB','Azure DevOps','Argo CD','Kubernetes']],
  ['edu','Bootcamp','QI Tech','Bootcamp QI Tech','QI Tech, out 2026','Construí, em equipe, uma API bancária para o desafio final e um motor antifraude para Pix no hackathon.',['Python','FastAPI','PostgreSQL']],
  ['edu','MongoDB AI Journey','MongoDB','MongoDB AI Journey','MongoDB, dez 2026','Participei da jornada de formação em MongoDB e IA e apresentei o Mapa SAL como projeto.',['MongoDB','RAG','Vector Search']],
  ['here','Estamos aqui','Hoje','Estamos aqui','São Paulo, hoje','AI Engineer na Vivo, AWS Student Builder Group Leader na SPTech e aberto a oportunidades como desenvolvedor júnior ou pleno.',[]],
@@ -331,8 +331,9 @@ $('rede').innerHTML='<path d="M96 178a56 56 0 0 1 2-112a86 86 0 0 1 162-24a68 68
 const hoje=new Date(),mes=([a,m])=>a*12+m,agora=mes([hoje.getFullYear(),hoje.getMonth()+1]),falta=Math.max(0,mes(curso.ate)-agora),aberto=falta>0,pct=Math.min(100,Math.round(100*(agora-mes(curso.de))/(mes(curso.ate)-mes(curso.de)))),
 sit=o=>o&&aberto?'<span class="sit open">Em andamento</span>':'<span class="sit">Completa</span>',
 prog=()=>aberto?`<div class="prog"><i style="--p:${pct}%"></i>Previsão de término: jun 2027. ${falta===1?'Falta 1 mês':`Faltam ${falta} meses`}.</div>`:'';
-{const ic={job:'<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>',edu:'<path d="M2 9l10-5 10 5-10 5zM6 11.5v5c3 3 9 3 12 0v-5"/>',next:'<path d="M6 21V4h12l-3 4 3 4H6"/>'},n=paradas.length,X=i=>(i+.5)*1200/n,Y=i=>i%2?210:140,
+{const ic={est:'<path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5M9.5 17c0-3 5-3 5 0"/><circle cx="12" cy="12" r="1.8"/>',job:'<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>',edu:'<path d="M2 9l10-5 10 5-10 5zM6 11.5v5c3 3 9 3 12 0v-5"/>',next:'<path d="M6 21V4h12l-3 4 3 4H6"/>'},n=paradas.length,X=i=>(i+.5)*1200/n,Y=i=>i%2?210:140,
 way=k=>'M'+X(0)+' '+Y(0)+Array.from({length:k},(_,j)=>{const m=(X(j)+X(j+1))/2;return `C${m} ${Y(j)} ${m} ${Y(j+1)} ${X(j+1)} ${Y(j+1)}`}).join(''),h=paradas.findIndex(p=>p[0]==='here'),R=$('road');
+$('key').innerHTML=[['job','Trabalho'],['est','Estágio'],['edu','Estudos']].map(([k,t])=>`<span class="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${t}</span>`).join('');
 R.innerHTML=`<svg class="way" viewBox="0 0 1200 350" preserveAspectRatio="none" aria-hidden="true"><path d="${way(n-1)}" stroke="#1b2754" stroke-width="26"/><path d="${way(h)}" stroke="#2f62e6" stroke-width="26"/><path d="${way(n-1)}" stroke="#dbe4ff" stroke-width="2.5" stroke-dasharray="10 14" opacity=".75"/></svg>`+paradas.map(([k,t,o,T,w,p,g],i)=>`<li class="${k==='next'?'edu next':k} ${i%2?'dn':'up'} ${i?i===n-1?'last':'':'first'} ${i===h?'on':''}" style="--x:${(i+.5)*100/n}%;--y:${Y(i)}px"><button aria-expanded="${i===h}" aria-controls="p${i}"><span class="dot">${ic[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`:''}</span><span class="tx"><b>${t}</b><small>${o}</small>${k==='edu'?sit(o==='SPTech'):''}</span></button><div class="d" id="p${i}"><h3>${T}</h3><p class="ww">${w}</p><p>${p}</p>${k==='edu'&&o==='SPTech'?prog():''}${g.length?tags(g):''}</div></li>`).join('');
 const L=[...R.querySelectorAll('li[style]')],wide=matchMedia('(min-width:1100px)'),open=(li,t)=>L.forEach(x=>{const o=x===li&&!(t&&x.classList.contains('on'));x.classList.toggle('on',o);x.firstChild.setAttribute('aria-expanded',o)});
 L.forEach(li=>{const b=li.firstChild;b.onpointerenter=e=>{if(wide.matches&&e.pointerType==='mouse')open(li)};b.onfocus=()=>{if(wide.matches)open(li)};b.onclick=()=>open(li,!wide.matches)})}
