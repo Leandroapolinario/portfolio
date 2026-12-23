@@ -128,14 +128,14 @@ header nav a:hover,header nav a.on{color:var(--ink);background:#22305f}
  #road .d{display:none;margin:10px 0 8px 60px}#road .on .d{display:block}#road .d h3{display:none}
 }
 @media(min-width:1100px){
- #road{height:636px}
+ #road{height:636px;--w:clamp(146px,13.2vw,172px)}
  #road svg.way{display:block;position:absolute;left:0;top:0;width:100%;height:350px;overflow:visible}
  .way path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
  #road button{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;min-height:0;margin:-22px 0 0 -22px;display:block}
- #road .tx{position:absolute;left:50%;width:172px;margin-left:-86px;text-align:center;display:grid;gap:3px}
+ #road .tx{position:absolute;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);text-align:center;display:grid;gap:3px}
  #road .tx .sit{justify-content:center}#road .first .tx .sit{justify-content:start}#road .up .tx{bottom:62px}#road .dn .tx{top:62px}
  #road .first .tx{text-align:left;margin-left:-22px}
- #road .last .tx{text-align:right;margin-left:-150px}
+ #road .last .tx{text-align:right;margin-left:calc(22px - var(--w))}
  #road .here .dot{width:76px;height:76px;margin:-16px 0 0 -16px}#road .here .tx{bottom:74px}
  #road .d{position:absolute;left:0;right:0;top:392px;height:244px;background:var(--panel);border-radius:20px;padding:26px 30px;visibility:hidden;opacity:0;transition:opacity .2s}
  #road .on .d{visibility:visible;opacity:1}
@@ -273,6 +273,7 @@ const $=i=>document.getElementById(i), tags=a=>`<ul class="tags">${a.map(x=>`<li
    tipos: job = trabalho, est = estágio, edu = formação, here = estamos aqui, next = próxima parada */
 const paradas=[
  ['edu','Direito','UniSantos','Bacharelado em Direito','Universidade Católica de Santos, 2009 a 2014','Cinco anos estudando leis e regras. Hoje escrevo regras em código: no motor antifraude, cada decisão fica gravada com o motivo, e no Mapa SAL, toda mudança passa por revisão.',['Leis e regras','Auditoria','Motor de regras']],
+ ['est','Estágios em Direito','Justiça Federal e mais dois órgãos','Estágios em Direito','Justiça Federal, Fazenda e Ministério do Trabalho, do segundo ano à formatura em 2014','Comecei a estagiar já no segundo ano e só parei na formatura: dois anos na Justiça Federal, seis meses na Fazenda e o restante do curso no Ministério do Trabalho.',['Setor público','Três órgãos']],
  ['edu','MBA em Marketing','USP','MBA em Marketing','USP, mai 2021 a nov 2022','Minha passagem do Direito para o marketing. Logo depois do MBA, liderei o lançamento de um produto na CarHunt e, em seguida, um squad de desenvolvimento na KDR.',['Marketing','Produto','Liderança']],
  ['job','Analista de Marketing','Hospital Edmundo Vasconcelos','Analista de Marketing','Hospital Edmundo Vasconcelos, fev 2022 a out 2023','Analisei o desempenho de campanhas, preparei relatórios para a gestão e participei da divulgação do robô cirúrgico Da Vinci Xi.',['Análise de dados','Campanhas','Relatórios']],
  ['job','Product Marketing Manager','CarHunt','Product Marketing Manager','CarHunt, dez 2022 a dez 2023','Liderei a campanha de lançamento do produto, a pesquisa de mercado e as estratégias de growth. A empresa chegou ao top 4 de engajamento no LinkedIn no setor automotivo.',['Lançamento','Growth','Pesquisa']],
@@ -331,10 +332,10 @@ $('rede').innerHTML='<path d="M96 178a56 56 0 0 1 2-112a86 86 0 0 1 162-24a68 68
 const hoje=new Date(),mes=([a,m])=>a*12+m,agora=mes([hoje.getFullYear(),hoje.getMonth()+1]),falta=Math.max(0,mes(curso.ate)-agora),aberto=falta>0,pct=Math.min(100,Math.round(100*(agora-mes(curso.de))/(mes(curso.ate)-mes(curso.de)))),
 sit=o=>o&&aberto?'<span class="sit open">Em andamento</span>':'<span class="sit">Completa</span>',
 prog=()=>aberto?`<div class="prog"><i style="--p:${pct}%"></i>Previsão de término: jun 2027. ${falta===1?'Falta 1 mês':`Faltam ${falta} meses`}.</div>`:'';
-{const ic={est:'<path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5M9.5 17c0-3 5-3 5 0"/><circle cx="12" cy="12" r="1.8"/>',job:'<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>',edu:'<path d="M2 9l10-5 10 5-10 5zM6 11.5v5c3 3 9 3 12 0v-5"/>',next:'<path d="M6 21V4h12l-3 4 3 4H6"/>'},n=paradas.length,X=i=>(i+.5)*1200/n,Y=i=>i%2?210:140,
-way=k=>'M'+X(0)+' '+Y(0)+Array.from({length:k},(_,j)=>{const m=(X(j)+X(j+1))/2;return `C${m} ${Y(j)} ${m} ${Y(j+1)} ${X(j+1)} ${Y(j+1)}`}).join(''),h=paradas.findIndex(p=>p[0]==='here'),R=$('road');
+{const ic={est:'<path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5M9.5 17c0-3 5-3 5 0"/><circle cx="12" cy="12" r="1.8"/>',job:'<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18"/>',edu:'<path d="M2 9l10-5 10 5-10 5zM6 11.5v5c3 3 9 3 12 0v-5"/>',next:'<path d="M6 21V4h12l-3 4 3 4H6"/>'},n=paradas.length,X=i=>(i+.5)*1200/n,h=paradas.findIndex(p=>p[0]==='here'),Y=i=>(i-h)%2?210:140,
+way=k=>'M'+X(0)+' '+Y(0)+Array.from({length:k},(_,j)=>{const m=(X(j)+X(j+1))/2;return `C${m} ${Y(j)} ${m} ${Y(j+1)} ${X(j+1)} ${Y(j+1)}`}).join(''),R=$('road');
 $('key').innerHTML=[['job','Trabalho'],['est','Estágio'],['edu','Estudos']].map(([k,t])=>`<span class="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${t}</span>`).join('');
-R.innerHTML=`<svg class="way" viewBox="0 0 1200 350" preserveAspectRatio="none" aria-hidden="true"><path d="${way(n-1)}" stroke="#1b2754" stroke-width="26"/><path d="${way(h)}" stroke="#2f62e6" stroke-width="26"/><path d="${way(n-1)}" stroke="#dbe4ff" stroke-width="2.5" stroke-dasharray="10 14" opacity=".75"/></svg>`+paradas.map(([k,t,o,T,w,p,g],i)=>`<li class="${k==='next'?'edu next':k} ${i%2?'dn':'up'} ${i?i===n-1?'last':'':'first'} ${i===h?'on':''}" style="--x:${(i+.5)*100/n}%;--y:${Y(i)}px"><button aria-expanded="${i===h}" aria-controls="p${i}"><span class="dot">${ic[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`:''}</span><span class="tx"><b>${t}</b><small>${o}</small>${k==='edu'?sit(o==='SPTech'):''}</span></button><div class="d" id="p${i}"><h3>${T}</h3><p class="ww">${w}</p><p>${p}</p>${k==='edu'&&o==='SPTech'?prog():''}${g.length?tags(g):''}</div></li>`).join('');
+R.innerHTML=`<svg class="way" viewBox="0 0 1200 350" preserveAspectRatio="none" aria-hidden="true"><path d="${way(n-1)}" stroke="#1b2754" stroke-width="26"/><path d="${way(h)}" stroke="#2f62e6" stroke-width="26"/><path d="${way(n-1)}" stroke="#dbe4ff" stroke-width="2.5" stroke-dasharray="10 14" opacity=".75"/></svg>`+paradas.map(([k,t,o,T,w,p,g],i)=>`<li class="${k==='next'?'edu next':k} ${(i-h)%2?'dn':'up'} ${i?i===n-1?'last':'':'first'} ${i===h?'on':''}" style="--x:${(i+.5)*100/n}%;--y:${Y(i)}px"><button aria-expanded="${i===h}" aria-controls="p${i}"><span class="dot">${ic[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`:''}</span><span class="tx"><b>${t}</b><small>${o}</small>${k==='edu'?sit(o==='SPTech'):''}</span></button><div class="d" id="p${i}"><h3>${T}</h3><p class="ww">${w}</p><p>${p}</p>${k==='edu'&&o==='SPTech'?prog():''}${g.length?tags(g):''}</div></li>`).join('');
 const L=[...R.querySelectorAll('li[style]')],wide=matchMedia('(min-width:1100px)'),open=(li,t)=>L.forEach(x=>{const o=x===li&&!(t&&x.classList.contains('on'));x.classList.toggle('on',o);x.firstChild.setAttribute('aria-expanded',o)});
 L.forEach(li=>{const b=li.firstChild;b.onpointerenter=e=>{if(wide.matches&&e.pointerType==='mouse')open(li)};b.onfocus=()=>{if(wide.matches)open(li)};b.onclick=()=>open(li,!wide.matches)})}
 $('cards').innerHTML=cards.map(([h,p,s])=>`<button aria-pressed="false"><span class="in"><span class="f"><svg viewBox="0 0 58 58" aria-hidden="true">${s}</svg><span>${h}<small>Ver na prática</small></span></span><span class="b">${p}</span></span></button>`).join('');
